@@ -29,18 +29,18 @@ The dev server runs at `http://localhost:5504`.
 
 ## Scripts
 
-| Command                           | What it does                                                  |
-| --------------------------------- | ------------------------------------------------------------- |
-| `bun run dev`                     | Vite dev server on port `5504`                                |
-| `bun run lint` / `lint:fix`       | Lint with `oxlint`                                            |
-| `bun run format` / `format:check` | Format or verify formatting with `oxfmt`                      |
-| `bun run typecheck`               | Type-check with `tsc -b`                                      |
-| `bun run test`                    | Run Vitest (`happy-dom`)                                      |
-| `bun run check`                   | Lint, format check, typecheck, and test                       |
-| `bun run fix`                     | Auto-fix lint and formatting                                  |
-| `bun run build`                   | Build for production with `cf build`                          |
-| `bun run preview`                 | Preview the production build with `vite preview`              |
-| `bun run deploy`                  | Build and deploy the `just-pixel-things` Worker (manual only) |
+| Command                           | What it does                                                   |
+| --------------------------------- | -------------------------------------------------------------- |
+| `bun run dev`                     | Vite dev server on port `5504`                                 |
+| `bun run lint` / `lint:fix`       | Lint with `oxlint`                                             |
+| `bun run format` / `format:check` | Format or verify formatting with `oxfmt`                       |
+| `bun run typecheck`               | Type-check with `tsc -b`                                       |
+| `bun run test`                    | Run Vitest (`happy-dom`)                                       |
+| `bun run check`                   | Lint, format check, typecheck, and test                        |
+| `bun run fix`                     | Auto-fix lint and formatting                                   |
+| `bun run build`                   | Build for production with `cf build`                           |
+| `bun run preview`                 | Preview the production build with `vite preview`               |
+| `bun run deploy`                  | Build and deploy by hand; pushes to `main` deploy on their own |
 
 ## Project layout
 

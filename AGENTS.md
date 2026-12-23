@@ -13,7 +13,7 @@
 - `bun run check` — lint + format check + typecheck + test
 - `bun run fix` — `lint:fix` then `format`
 - `bun run preview` — `vite preview` of the production build
-- `bun run deploy` — build then `cf deploy --prebuilt --mode production` (manual only, when explicitly requested)
+- `bun run deploy` — build then `cf deploy --prebuilt --mode production` (manual fallback, only when explicitly requested; pushes to `main` deploy automatically)
 
 ## Architecture
 
@@ -29,6 +29,7 @@
 ## Decisions
 
 - Domain: `pixel.ruxera.com` (Cloudflare Worker `just-pixel-things`, static assets via `cf` CLI, `assets.notFoundHandling: '404-page'` serving `404.html`).
+- Auto-deploy: Cloudflare Workers Builds deploys every push to `main` (previews off). It installs the private UI kit with the `NODE_AUTH_TOKEN` build secret, a `read:packages`-only GitHub token that expires 2027-01-22; builds fail at install once it lapses. `cf builds workers get` needs the Worker's script tag, and reports "not found" for its name.
 - Theme: Signal Index (default `just-things-ui` theme, no `data-jt-palette` on `<html>`), `theme-color: #1845cd`, persisted under `localStorage` key `jt-theme`.
 - Rendering: pure Canvas 2D and DOM overlays. COOP/COEP headers are intentionally omitted — no WebCodecs and no `SharedArrayBuffer` are used.
 - Persistence: workspace is stored only in the browser under `localStorage` (debounced, version `1`). Nothing is uploaded.
