@@ -1,0 +1,652 @@
+/*
+ * Theme, tokens and every control come from just-things-ui (imported before this file in
+ * main.tsx). Signal Index is the default palette (no data-jt-palette on <html>), so this file
+ * sets no accent and only arranges the page; colours, type, spacing and layers use --jt-* tokens.
+ */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  background:
+    radial-gradient(
+      70% 50% at 0% 0%,
+      color-mix(in oklab, var(--jt-ambient) 8%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      60% 60% at 100% 100%,
+      color-mix(in oklab, var(--jt-glow) 80%, transparent),
+      transparent 70%
+    ),
+    var(--jt-base);
+  background-attachment: fixed;
+  color: var(--jt-ink);
+  font-family: var(--jt-font-sans);
+  font-size: var(--jt-text-base);
+  line-height: var(--jt-leading);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+code {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.error-text {
+  color: var(--jt-bad);
+}
+
+.spacer {
+  flex: 1;
+}
+
+:where(:focus-visible) {
+  outline: 2px solid var(--jt-focus-color);
+  outline-offset: 2px;
+}
+
+/* ---------- layout ---------- */
+
+.sidebar,
+.workspace,
+.empty-surface {
+  --jt-surface-bg: color-mix(in oklab, var(--jt-paper) 72%, transparent);
+}
+
+@property --settings-fade {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes settings-fade {
+  from {
+    --settings-fade: 80px;
+  }
+  to {
+    --settings-fade: 0px;
+  }
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas:
+    'top top'
+    'side main';
+  height: 100%;
+}
+
+.app.app--single {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'top'
+    'main';
+}
+
+.topbar {
+  grid-area: top;
+}
+
+.sidebar {
+  grid-area: side;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+@media (min-width: 721px) {
+  html,
+  body,
+  #root {
+    overflow: hidden;
+  }
+
+  .app {
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .sidebar {
+    margin: var(--jt-space-4) 0 var(--jt-space-4) var(--jt-space-4);
+  }
+
+  .main {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .sidebar .settings {
+    position: relative;
+    min-height: 0;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    --settings-fade: 80px;
+    padding-bottom: 80px;
+    scroll-padding-bottom: 80px;
+    overflow-anchor: none;
+    mask-image: linear-gradient(to bottom, #000 calc(100% - var(--settings-fade)), transparent);
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .sidebar .settings {
+      --settings-fade: 0px;
+      padding-bottom: var(--jt-space-4);
+      scroll-padding-bottom: var(--jt-space-4);
+      animation: settings-fade linear both;
+      animation-timeline: scroll(self);
+      animation-range: calc(100% - 80px) 100%;
+    }
+  }
+
+  .sidebar .settings::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sidebar .run-bar {
+    --jt-radius-control: inherit;
+    --jt-radius-nest: inherit;
+    padding: 0 var(--jt-space-4) var(--jt-space-4);
+    border: 0;
+    border-radius: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+}
+
+@media (min-width: 721px) and (max-width: 1100px) {
+  .app {
+    grid-template-columns: 316px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .app {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 100%;
+  }
+
+  .main {
+    order: 1;
+    flex: 1 0 auto;
+    min-height: 70vh;
+  }
+
+  .run-bar {
+    order: 3;
+    position: sticky;
+    bottom: 0;
+    z-index: var(--jt-z-header);
+    padding-bottom: calc(14px + env(safe-area-inset-bottom));
+  }
+
+  .run-bar.is-empty {
+    display: none;
+  }
+}
+
+/* ---------- settings ---------- */
+
+.settings {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--jt-space-3) var(--jt-space-4) var(--jt-space-2);
+}
+
+.settings-sheet {
+  overflow-anchor: none;
+}
+
+.settings-sheet .settings {
+  flex: none;
+  overflow: visible;
+  padding: 0;
+}
+
+.section {
+  padding: 18px 0;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--jt-space-2);
+  margin-bottom: 10px;
+}
+
+.section-aside {
+  display: flex;
+  align-items: center;
+  gap: var(--jt-space-2);
+  min-width: 0;
+}
+
+.section-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.note {
+  margin: 0;
+  font-size: var(--jt-text-md);
+  color: var(--jt-ink-muted);
+}
+
+.inline-fields {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.inline-fields > .jt-number-field {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- buttons & run bar ---------- */
+
+.run-button {
+  width: 100%;
+}
+
+.run-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jt-space-2);
+  padding: var(--jt-space-3) var(--jt-space-4) var(--jt-space-4);
+  border-width: 1px 0 0;
+}
+
+.run-settings {
+  display: none;
+  align-items: center;
+  gap: var(--jt-space-2);
+  font-size: var(--jt-text-md);
+  color: var(--jt-ink-muted);
+}
+
+.run-settings-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .run-settings {
+    display: flex;
+  }
+}
+
+.notice {
+  margin: 0;
+  font-size: var(--jt-text-md);
+  color: var(--jt-ink-muted);
+}
+
+/* ---------- workspace & empty state ---------- */
+
+.workspace {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  margin: 0 18px 18px;
+}
+
+@media (min-width: 721px) {
+  .workspace {
+    margin: var(--jt-space-4);
+  }
+}
+
+/*
+ * The canvas has no content height of its own, so on phones the workspace takes an explicit
+ * height; 110px leaves room for the sticky run bar.
+ */
+@media (max-width: 720px) {
+  .workspace {
+    flex: 1 0 auto;
+    height: calc(100dvh - var(--jt-header-h) - 110px);
+    min-height: 360px;
+  }
+}
+
+.empty {
+  flex: 1;
+  display: flex;
+  padding: 0 18px 18px;
+}
+
+@media (min-width: 721px) {
+  .empty {
+    min-height: 0;
+    overflow: hidden;
+    padding: var(--jt-space-4);
+  }
+}
+
+.empty-surface {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  animation: rise var(--jt-duration-slow) var(--jt-ease-out) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* ---------- preview bar ---------- */
+
+.preview-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px 7px 16px;
+  border-bottom: 1px solid var(--jt-line);
+  font-size: var(--jt-text-md);
+  min-height: 42px;
+}
+
+.preview-title {
+  font-weight: var(--jt-weight-semibold);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.preview-title .jt-muted {
+  font-weight: var(--jt-weight-normal);
+}
+
+@media (max-width: 720px) {
+  .preview-bar .spacer {
+    display: none;
+  }
+
+  .preview-bar .preview-title {
+    flex: 1 1 100%;
+  }
+}
+
+/* ---------- canvas ---------- */
+
+.canvas-viewport {
+  --canvas-bg: light-dark(#e9eaec, #0c0d10);
+
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  background: var(--canvas-bg);
+}
+
+.canvas-viewport[data-cursor='grab'] {
+  cursor: grab;
+}
+
+.canvas-viewport[data-cursor='grabbing'] {
+  cursor: grabbing;
+}
+
+.canvas-viewport[data-cursor='move'] {
+  cursor: move;
+}
+
+.canvas-viewport[data-cursor='default'] {
+  cursor: default;
+}
+
+.canvas-stage {
+  position: absolute;
+  inset: 0;
+  transform: translate(var(--canvas-x, 0px), var(--canvas-y, 0px));
+  will-change: transform;
+}
+
+.canvas-grid {
+  --grid-line: color-mix(in oklab, var(--jt-ink) 10%, transparent);
+
+  position: absolute;
+  left: var(--grid-left);
+  top: var(--grid-top);
+  width: var(--grid-width);
+  height: var(--grid-height);
+  pointer-events: none;
+  z-index: 1;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  background-position: var(--grid-offset-x) var(--grid-offset-y);
+}
+
+.canvas-shape {
+  position: absolute;
+  pointer-events: none;
+  transform: translate(var(--shape-x), var(--shape-y)) scale(var(--shape-zoom));
+  transform-origin: top left;
+  image-rendering: pixelated;
+}
+
+/*
+ * A 2px ring with a 1px gap, divided by the zoom the shape is scaled by. It has to be box-shadow:
+ * browsers round a sub-pixel outline or border up to a whole pixel before scaling, so at 100x an
+ * outline would be about 100px thick.
+ */
+.canvas-shape.is-selected {
+  box-shadow:
+    0 0 0 calc(1px / var(--shape-zoom, 1)) var(--canvas-bg),
+    0 0 0 calc(3px / var(--shape-zoom, 1)) var(--jt-accent);
+  z-index: 10;
+}
+
+/*
+ * `forced-colors` drops box-shadow, which would leave no selection indicator. Opting out and drawing
+ * the same ring in system colours keeps it visible and still 2px at every zoom, unlike an outline.
+ */
+@media (forced-colors: active) {
+  .canvas-shape.is-selected {
+    forced-color-adjust: none;
+    box-shadow:
+      0 0 0 calc(1px / var(--shape-zoom, 1)) Canvas,
+      0 0 0 calc(3px / var(--shape-zoom, 1)) Highlight;
+  }
+}
+
+.canvas-pixel-surface {
+  display: block;
+  image-rendering: pixelated;
+}
+
+.canvas-guide {
+  position: absolute;
+  left: var(--guide-left);
+  top: var(--guide-top);
+  width: var(--guide-width);
+  height: var(--guide-height);
+  background: var(--jt-bad);
+  opacity: 0.8;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.canvas-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 10;
+  padding: var(--jt-space-4);
+}
+
+.canvas-hints {
+  position: absolute;
+  left: var(--jt-space-3);
+  bottom: var(--jt-space-3);
+  max-width: calc(100% - 2 * var(--jt-space-3));
+  padding: var(--jt-space-1-5) calc(var(--jt-space-2) + var(--jt-space-0-5));
+  font-size: var(--jt-text-xs);
+  pointer-events: none;
+  z-index: 15;
+}
+
+@media (max-width: 720px) {
+  .canvas-hints {
+    display: none;
+  }
+}
+
+/* ---------- layers ---------- */
+
+.layer-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jt-space-2);
+}
+
+.layer-row {
+  display: flex;
+  align-items: center;
+  gap: var(--jt-space-2);
+  min-width: 0;
+  border: 1px solid var(--jt-line);
+  background: var(--jt-paper-2);
+  transform: var(--dnd-transform, none);
+  transition: var(--dnd-transition, none);
+}
+
+.layer-row.is-selected {
+  border-color: var(--jt-accent);
+  background: color-mix(in oklab, var(--jt-accent) 10%, var(--jt-paper-2));
+  box-shadow: 0 0 0 1px var(--jt-accent);
+}
+
+.layer-row.is-dragging {
+  position: relative;
+  z-index: 1;
+  opacity: 0.55;
+}
+
+.layer-drag-handle {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--jt-radius-sm);
+  background: none;
+  padding: 4px;
+  color: var(--jt-ink-muted);
+  cursor: grab;
+  touch-action: none;
+}
+
+.layer-drag-handle:hover {
+  color: var(--jt-ink);
+}
+
+.layer-drag-handle:active {
+  cursor: grabbing;
+}
+
+.layer-select {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 0;
+  border-radius: var(--jt-radius-sm);
+  background: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.layer-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.layer-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.layer-meta > :first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.layer-swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.layer-swatch {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--jt-line-strong);
+  border-radius: var(--jt-radius-sm);
+  background: var(--swatch-color);
+}

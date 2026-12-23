@@ -1,79 +1,27 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0, minimum-scale=1.0"
-    />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>just pixel things: Pixel Shape Generator</title>
     <meta
       name="description"
-      content="Web site created using create-tsrouter-app"
+      content="Generate, layer, and snap ellipse, crescent, and box pixel shapes locally in your browser with pan, pinch-zoom, and local persistence."
     />
-    <link rel="apple-touch-icon" href="/logo192.png" />
-    <link rel="manifest" href="/manifest.json" />
-    <title>Pixel Shape Generator</title>
-    <style>
-      /* Prevent browser zoom and improve touch handling */
-      html,
-      body {
-        touch-action: manipulation;
-        -webkit-user-select: none;
-        -moz-user-select: none;
-        -ms-user-select: none;
-        user-select: none;
-        overscroll-behavior: none;
-        overflow: hidden;
-      }
-
-      /* Prevent pinch zoom on iOS Safari and other browsers */
-      * {
-        -webkit-touch-callout: none;
-        -webkit-tap-highlight-color: transparent;
-        -webkit-user-drag: none;
-        -webkit-user-modify: none;
-      }
-
-      /* Prevent zoom on double tap */
-      button,
-      input,
-      select,
-      textarea {
-        touch-action: manipulation;
-      }
-
-      /* Override any zoom controls */
-      html {
-        -webkit-text-size-adjust: 100%;
-        -ms-text-size-adjust: 100%;
-        text-size-adjust: 100%;
-      }
-
-      /* Disable zoom on form elements */
-      input[type='color'],
-      input[type='date'],
-      input[type='datetime'],
-      input[type='datetime-local'],
-      input[type='email'],
-      input[type='month'],
-      input[type='number'],
-      input[type='password'],
-      input[type='search'],
-      input[type='tel'],
-      input[type='text'],
-      input[type='time'],
-      input[type='url'],
-      input[type='week'],
-      select:focus,
-      textarea {
-        font-size: 16px;
-      }
-    </style>
+    <meta name="theme-color" content="#1845cd" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script>
+      ;(function () {
+        try {
+          var t = localStorage.getItem('jt-theme')
+          if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t)
+        } catch (e) {}
+      })()
+    </script>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
